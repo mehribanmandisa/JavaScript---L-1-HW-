@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+</head>
+<body>
+    <h1>Simple Calculator</h1>
+    <button onclick="calculator()">Open Calculator</button>
+
+    <script>
+        function calculator() {
+            // Get numbers from the user
+            let num1 = parseFloat(prompt("Enter the first number:"));
+            let num2 = parseFloat(prompt("Enter the second number:"));
+
+            // Ask for the operation
+            let operation = prompt("Choose an operation: +, -, *, /");
+
+            // Variable to store the result
+            let result;
+
+            // Perform calculation using operators
+            if (operation === "+") {
+                result = num1 + num2;
+            } else if (operation === "-") {
+                result = num1 - num2;
+            } else if (operation === "*") {
+                result = num1 * num2;
+            } else if (operation === "/") {
+                if (num2 !== 0) {
+                    result = num1 / num2;
+                } else {
+                    alert("Error: Division by zero is not allowed!");
+                    return;
+                }
+            } else {
+                alert("Invalid operation!");
+                return;
+            }
+
+            // Show the result
+            alert(`Result: ${num1} ${operation} ${num2} = ${result}`);
+        }
+    </script>
+</body>
+</html>
